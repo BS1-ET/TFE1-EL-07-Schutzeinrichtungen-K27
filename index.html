@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TFE 1 · EL · Absicherung</title>
+<script src="https://bs1-et.github.io/BS1-Schaltseite/frei.js" data-standard="gesperrt"></script>
+<style>
+:root{--rot:#C62828;--akz:#5d4037;--dunkel:#222;--grau:#666;--hell:#f5f5f5;--gruen:#2e7d32;--blau:#1565c0;}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dunkel);background:#fafafa;line-height:1.45}
+header{display:flex;align-items:center;gap:18px;padding:14px 22px;background:#fff;border-bottom:3px solid var(--rot)}
+header img{height:58px}
+header .t small{color:var(--rot);font-weight:bold;font-size:.8rem;display:block}
+header h1{margin:2px 0 0;font-size:1.35rem}
+main{max-width:1080px;margin:0 auto;padding:18px}
+.intro{background:#fff;border-left:5px solid var(--akz);padding:12px 16px;margin-bottom:18px}
+.ki{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;font-size:.85rem;margin:10px 0}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.layout-karte .board{grid-template-columns:repeat(4,1fr)}
+.layout-kanban .board{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.board,.layout-karte .board,.layout-kanban .board{grid-template-columns:1fr}}
+.st{background:#fff;border:2px solid #ddd;border-radius:14px;padding:16px 14px 30px;position:relative;min-height:170px}
+.layout-karte .st{border-radius:50% 50% 14px 14px / 30px 30px 14px 14px}
+.layout-pass .st{border-style:dashed}
+.layout-mappe .st{border-radius:4px 14px 14px 14px;border-top:10px solid var(--akz)}
+.layout-laborbuch .st{background:repeating-linear-gradient(#fff,#fff 23px,#e3f2fd 24px)}
+.st h2{margin:0 0 6px;font-size:1.05rem}
+.st .nr{position:absolute;top:-13px;left:14px;background:var(--akz);color:#fff;border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.st .tag{position:absolute;top:-11px;right:12px;background:#fff;border:1px solid var(--akz);color:var(--akz);border-radius:10px;font-size:.72rem;padding:1px 8px}
+.st.locked{opacity:.5;filter:grayscale(1)}
+.st.locked a,.st.locked button,.st.locked input{pointer-events:none}
+.st.locked::after{content:"🔒 gesperrt – erst den Test davor bestehen";position:absolute;bottom:8px;left:14px;font-size:.78rem;color:var(--grau)}
+.st.done{border-color:var(--gruen)}
+.st ul{margin:6px 0 0;padding-left:18px}
+.st a{color:var(--blau)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--hell);margin-top:6px}
+.badge.ok{background:#e8f5e9;color:var(--gruen);font-weight:bold}
+.stempel{display:block;margin-top:8px;font-size:.85rem}
+button{background:var(--akz);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:.95rem;cursor:pointer;margin:2px 0}
+button.sek{background:#555}
+#quiz{display:none;background:#fff;border:2px solid var(--akz);border-radius:14px;padding:18px;margin-top:18px}
+.frage{border-bottom:1px solid #eee;padding:10px 0}
+.frage label{display:block;margin:3px 0;cursor:pointer}
+.fb{margin-top:6px;font-size:.9rem;padding:6px 10px;border-radius:6px;display:none}
+.fb.r{background:#e8f5e9;display:block}.fb.f{background:#ffebee;display:block}
+.koord{font-size:.75rem;color:var(--grau)}
+table.ausw,table.t{border-collapse:collapse;margin-top:10px}
+table.ausw td,table.ausw th,table.t td,table.t th{border:1px solid #ccc;padding:4px 10px;font-size:.9rem;text-align:left}
+input[type=text]{width:130px;padding:4px}
+.extra{background:#fff;border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:18px}
+footer{max-width:1080px;margin:20px auto;padding:8px 18px;border-top:1px solid #ccc;color:var(--grau);font-size:.75rem;display:flex;justify-content:space-between}
+body{overflow-wrap:anywhere}</style>
+</head>
+<body class="layout-mappe">
+<header>
+  <img src="logo_technikerschule.jpg" alt="Logo Technikerschule Bayreuth – Fahrzeugtechnik und Elektromobilität">
+  <div class="t"><small>EL · LG 4 · TFE 1</small><h1>Die Sicherung löst unerwartet aus – Fallakte</h1></div>
+</header>
+<main>
+<p><a href="https://bs1-et.github.io/TFE1/el.html">🏠 TFE 1 · Elektrotechnik</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/">📘 Methoden</a></p>
+<div class="intro"><b>Ihr Auftrag:</b> Vier Ausfälle in Werkstatt und Fahrzeug begutachten: Was hat ausgelöst, war das richtig, was ist zu tun? Ihr Fortschritt wird nur in diesem Browser gespeichert.</div>
+<div class="ki"><b>Hinweis zu KI-Werkzeugen:</b> Geben Sie in KI-Werkzeugen keine personenbezogenen Daten ein (Namen, Fotos von Personen, Noten). Prüfen Sie jede KI-Antwort mit Infoblatt, Tabellenbuch oder Messung. Die Verantwortung für Ihr Ergebnis bleibt bei Ihnen.</div>
+<div class="board">
+<div class="st" id="s0"><div class="nr">0</div><div class="tag">Start</div><h2>Ständig fliegt etwas heraus</h2><ul><li><a target="_blank" rel="noopener" href="pdf/610_EL_Leitsituation-Schutzeinrichtungen_27.pdf">Leitsituation</a></li><li><a target="_blank" rel="noopener" href="pdf/678_EL_Gutachten_27.pdf">Vorlage Gutachten</a></li><li><a target="_blank" rel="noopener" href="pdf/690_EL_Hilfekarten_27.pdf">Hilfekarten</a></li></ul></div>
+<div class="st" id="w30"><div class="nr">1</div><div class="tag">Woche 30</div><h2>Netzsysteme und Abschaltung (Fall 1 und 3)</h2><ul><li><a target="_blank" rel="noopener" href="pdf/620_EL_Infoblatt-Netzsysteme_27.pdf">Infoblatt Netzsysteme</a></li><li><a target="_blank" rel="noopener" href="pdf/621_EL_Arbeitsblatt-Netzsysteme_27.pdf">Arbeitsblatt Netzsysteme</a></li></ul><p><button onclick="starte('t30')">Test starten</button></p><span class="badge" id="b_t30">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w30" onchange="stempel('w30')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="w31"><div class="nr">2</div><div class="tag">Woche 31</div><h2>Sicherung, LS, RCD (Fall 2 und 4)</h2><ul><li><a target="_blank" rel="noopener" href="pdf/630_EL_Infoblatt-Schutzorgane_27.pdf">Infoblatt Schutzorgane</a></li><li><a target="_blank" rel="noopener" href="pdf/631_EL_Arbeitsblatt-Schutzorgane_27.pdf">Arbeitsblatt Schutzorgane</a></li></ul><p><button onclick="starte('t31')">Test starten</button></p><span class="badge" id="b_t31">noch nicht bestanden</span><label class="stempel"><input type="checkbox" id="c_w31" onchange="stempel('w31')"> Labornachweis unterschrieben</label></div>
+<div class="st" id="si"><div class="nr">★</div><div class="tag">Woche 31</div><h2>Gutachten und Reflexion</h2><ul><li><a target="_blank" rel="noopener" href="pdf/691_EL_Punktmatrix_27.pdf">Punktmatrix</a></li></ul><p><a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#teamarbeit">Teamarbeit</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#feedback">Feedback</a> · <a target="_blank" rel="noopener" href="https://bs1-et.github.io/BS1-Methoden/#selbstreflexion">Selbstreflexion</a></p><label class="stempel"><input type="checkbox" id="c_si" onchange="stempel('si')"> Gutachten abgegeben</label></div>
+</div>
+<div id="quiz"></div>
+</main>
+<footer><span>EL · LG 4 · Absicherung · zu LS EL 7</span><span>index.html · Rotmaintal E-Umbau und alle Personen sind frei erfunden</span></footer>
+<script>
+const K="tfe1-el-07-schutzeinrichtungen-k27_", TESTS={"t30": {"titel": "Test 1 – Netzsysteme", "fragen": [{"k": "IA3", "t": "Schleifenimpedanz 0,80 Ω an 230 V. Kurzschlussstrom in A? (ganze Zahl)", "num": 288, "tol": 1, "u": "A", "e": "230 / 0,80 = 287,5 A."}, {"k": "IA3", "t": "B10: Grenze für den Messwert der Schleifenimpedanz (2/3-Regel) in Ω? (2 Nachkommastellen)", "num": 3.07, "tol": 0.02, "u": "Ω", "e": "I_a = 50 A, 2/3 · 230 / 50 = 3,07 Ω."}, {"k": "IA2", "t": "Erster Isolationsfehler im Hochvoltnetz des Fahrzeugs:", "o": ["Hauptsicherung löst aus", "es erscheint nur eine Meldung", "das Fahrzeug steht unter Spannung"], "r": [1], "e": "Im IT-System schließt der erste Fehler keinen Stromkreis."}, {"k": "IA2", "t": "Der Schutzleiter eines Geräts ist unterbrochen, ein Außenleiter berührt das Gehäuse. Was passiert?", "o": ["der LS-Schalter löst aus", "das Gehäuse bleibt unter Spannung", "nichts Gefährliches"], "r": [1], "e": "Ohne Schutzleiter fließt kein Abschaltstrom."}], "gate": true}, "t31": {"titel": "Test 2 – Schutzorgane", "fragen": [{"k": "IA3", "t": "Verbraucher 126 W an 14 V, 80-%-Regel. Kleinster zulässiger Sicherungswert in A? (2 Nachkommastellen, noch keine Normgröße)", "num": 11.25, "tol": 0.02, "u": "A", "e": "9 A / 0,8 = 11,25 A, also 15 A als Normgröße."}, {"k": "IA2", "t": "Ab welchem Fehlerstrom darf eine 30-mA-RCD auslösen?", "o": ["ab 6 mA", "ab 15 mA", "erst bei 30 mA"], "r": [1], "e": "Zwischen 15 und 30 mA ist zulässig."}, {"k": "IA1", "t": "Wallbox ohne Gleichfehlerstromerkennung: Welche RCD?", "o": ["Typ A", "Typ B", "Typ AC"], "r": [1], "e": "Nur Typ B erkennt glatten Gleichfehlerstrom."}, {"k": "IA3", "t": "Schmelzsicherungen gG 50 A und 35 A in Reihe. Selektiv?", "o": ["ja, Verhältnis über 1,6", "nein, Verhältnis 1,43", "immer"], "r": [1], "e": "50 / 35 = 1,43 ist kleiner als 1,6."}, {"k": "IC3", "t": "Eine Sicherung löst öfter aus. Ein Kollege will eine stärkere einbauen. Richtig ist:", "o": ["einverstanden, wenn der Verbraucher es braucht", "erst Ursache klären und Leitung prüfen", "Sicherung überbrücken"], "r": [1], "e": "Die Sicherung schützt die Leitung."}, {"k": "IC3", "t": "Wozu dient die Pyrosicherung im Serienfahrzeug?", "o": ["sie heizt die Batterie", "sie trennt die Batterie nach einem Aufprall sehr schnell", "sie ersetzt die RCD"], "r": [1], "e": "Sie wird aktiv vom Steuergerät ausgelöst."}], "gate": true}}, ST=[{"id": "s0", "lock": null, "test": null}, {"id": "w30", "lock": null, "test": "t30"}, {"id": "w31", "lock": null, "test": "t31"}, {"id": "si", "lock": null, "test": null}];
+function lies(k){try{return JSON.parse(localStorage.getItem(K+k))}catch(e){return null}}
+function schreib(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function stand(){
+  for(const id in TESTS){const r=lies(id);const b=document.getElementById('b_'+id);if(!b)continue;
+    if(r){b.textContent=(TESTS[id].gate?(r.p>=80?'bestanden':'nicht bestanden')+' – ':'bearbeitet – ')+r.p+' %';if(!TESTS[id].gate||r.p>=80)b.classList.add('ok');}}
+  for(const s of ST){const el=document.getElementById(s.id);if(!el)continue;
+    if(s.lock){const r=lies(s.lock);if(r&&r.p>=80)el.classList.remove('locked');else el.classList.add('locked');}
+    let fertig=false;if(s.test){const r=lies(s.test);fertig=r&&(r.p>=80||!TESTS[s.test].gate);}
+    const c=document.getElementById('c_'+s.id);if(c){c.checked=!!lies('c_'+s.id);if(c.checked)fertig=true;}
+    el.classList.toggle('done',!!fertig);}
+}
+function stempel(id){schreib('c_'+id,document.getElementById('c_'+id).checked);stand();}
+function starte(id){
+  const s=ST.find(x=>x.test===id);if(s){const el=document.getElementById(s.id);if(el&&el.classList.contains('locked'))return;}
+  const T=TESTS[id],q=document.getElementById('quiz');let h='<h2>'+T.titel+'</h2>';
+  T.fragen.forEach((f,i)=>{h+='<div class="frage"><b>'+(i+1)+'. '+f.t+'</b> <span class="koord">('+f.k+')</span><br>';
+    if(f.num!==undefined)h+='<input type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl, z. B. 12,5" id="f'+i+'"> '+(f.u||'');
+    else f.o.forEach((o,j)=>h+='<label><input type="'+(f.multi?'checkbox':'radio')+'" name="f'+i+'" value="'+j+'"> '+o+'</label>');
+    h+='<div class="fb" id="fb'+i+'"></div></div>';});
+  h+='<p><button onclick="werte(\''+id+'\')">Auswerten</button> <button class="sek" onclick="document.getElementById(\'quiz\').style.display=\'none\'">Schließen</button></p><div id="erg"></div>';
+  q.innerHTML=h;q.style.display='block';q.scrollIntoView({behavior:'smooth'});
+}
+function werte(id){
+  const T=TESTS[id];let ok=0;const k={};
+  T.fragen.forEach((f,i)=>{let r;
+    if(f.num!==undefined){const v=parseFloat((document.getElementById('f'+i).value||'').replace(',','.'));r=!isNaN(v)&&Math.abs(v-f.num)<=f.tol;}
+    else{const sel=[...document.querySelectorAll('input[name=f'+i+']:checked')].map(x=>+x.value).sort().join();r=sel===f.r.slice().sort().join();}
+    if(r)ok++;k[f.k]=k[f.k]||[0,0];k[f.k][1]++;if(r)k[f.k][0]++;
+    const fb=document.getElementById('fb'+i);fb.className='fb '+(r?'r':'f');fb.textContent=(r?'Richtig. ':'Nicht richtig. ')+f.e;});
+  const p=Math.round(ok/T.fragen.length*100);const alt=lies(id);if(!alt||p>=alt.p)schreib(id,{p:p,t:Date.now()});
+  let h='<p><b>Ergebnis: '+ok+' von '+T.fragen.length+' ('+p+' %)'+(T.gate?(p>=80?' – bestanden.':' – noch nicht bestanden. Fehler nacharbeiten und erneut versuchen.'):'')+'</b></p>';
+  h+='<table class="ausw"><tr><th>Koordinate</th><th>richtig</th></tr>';for(const x in k)h+='<tr><td>'+x+'</td><td>'+k[x][0]+' / '+k[x][1]+'</td></tr>';h+='</table>';
+  document.getElementById('erg').innerHTML=h;stand();
+}
+
+
+
+stand();
+</script>
+</body>
+</html>
